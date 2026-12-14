@@ -1,0 +1,43 @@
+<!-- Trang Cài đặt. -->
+<template id="setup-page">
+  <main class="auth-card">
+    <div class="brand">
+      <span class="brand-mark">K</span>
+      <strong>Kết Nối CRM</strong>
+    </div>
+    <span class="eyebrow">CHÀO MỪNG BẠN</span>
+    <h1>{{label}}</h1>
+    <p>
+      Quản lý khách hàng, theo dõi giao dịch và chăm sóc đúng hẹn trong một
+      không gian.
+    </p>
+    <template data-slot="errorMessage"></template
+    ><template data-slot="installContent"></template>
+    <p class="small muted">
+      Bật Apache và MySQL trong XAMPP trước khi bắt đầu.
+    </p>
+  </main>
+</template>
+
+<template id="setup-install-form">
+  <div class="setup-features">
+    <p>✓ PHP thuần & MySQL · 5 bảng dữ liệu</p>
+    <p>✓ Dữ liệu mẫu cho đủ 5 trang</p>
+    <p>✓ Tạo CSDL {{config_database}}</p>
+  </div>
+  <form method="post">
+    {{csrf_field}}
+
+    <!-- Nút Khởi tạo ứng dụng. -->
+    <button type="submit" class="btn primary full">Khởi tạo ứng dụng {{icon_arrow}}</button>
+  </form>
+</template>
+
+<template id="setup-installed">
+  <!-- Liên kết Đến trang đăng nhập. -->
+  <a class="btn primary full" href="login.php">Đến trang đăng nhập</a>
+</template>
+
+<template id="setup-error">
+  <div class="alert error">{{error}}</div>
+</template>

@@ -1,0 +1,23 @@
+Options -Indexes
+DirectoryIndex Backend/index.php
+
+# Giữ nguyên các URL cũ; index.php chọn controller từ danh sách cố định.
+RewriteEngine On
+RewriteRule (^|/)\.git(?:/|$) - [F,L]
+# Link bản thử đã chia sẻ chuyển về trang lịch chính.
+RewriteCond %{REQUEST_URI} ^(.*/)calendar-simple\.php$
+RewriteRule ^calendar-simple\.php$ %1calendar.php [R=302,L]
+RewriteRule ^$ Backend/index.php?_route=landing [QSA,L]
+RewriteRule ^index\.php$ Backend/index.php?_route=index [QSA,L]
+RewriteRule ^(customers|opportunities|calendar|reports|login|logout|setup)\.php$ Backend/index.php?_route=$1 [QSA,L]
+RewriteRule ^actions/save\.php$ Backend/index.php?_route=actions/save [QSA,L]
+
+<IfModule mod_headers.c>
+    # Kiểm tra lại tài nguyên giao diện để không giữ HTML/JS/CSS cũ sau cập nhật.
+    <FilesMatch "\.(html|css|js)$">
+        Header always set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "same-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

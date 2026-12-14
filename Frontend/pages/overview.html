@@ -1,0 +1,48 @@
+<!-- Trang Tổng quan. -->
+<template id="overview-page">
+  <div class="page-heading">
+    <div>
+      <h1>Tổng quan</h1>
+      <p class="overview-description">
+        Theo dõi khách hàng và kết quả kinh doanh của bạn.
+      </p>
+    </div>
+    <div class="overview-month" aria-label="Kỳ báo cáo: {{monthLabel}}">
+      {{icon_calendar}} <span>{{monthLabel}}</span>
+    </div>
+  </div>
+  <div class="stats-grid"><template data-slot="statCards"></template></div>
+  <div class="dashboard-charts">
+    <section class="panel growth-panel">
+      <div class="panel-head">
+        <h2>
+          Tăng trưởng khách hàng
+          <span class="info-mark" title="{{title}}">i</span>
+        </h2>
+        <div class="chart-controls">
+          <span>{{label}}</span>
+          <span>Tháng {{date}}</span>
+        </div>
+      </div>
+      <div class="panel-body">
+        <template data-slot="overview_growth_chart"></template>
+      </div>
+    </section>
+    <section class="panel source-panel">
+      <div class="panel-head">
+        <h2>
+          Nguồn khách hàng
+          <span
+            class="info-mark"
+            title="Tỷ trọng nguồn của các khách hàng đang hoạt động"
+            >i</span
+          >
+        </h2>
+        <span class="small muted">Hiện tại</span>
+      </div>
+      <div class="panel-body">
+        <template data-slot="overview_source_chart"></template>
+      </div>
+    </section>
+  </div>
+</template>

@@ -1,0 +1,31 @@
+<!-- Thẻ thống kê. -->
+<template id="stat-card-view">
+  <section
+    class="stat-card has-trend"
+    data-current="{{current}}"
+    data-previous="{{previous}}"
+    data-series="{{data_series}}"
+  >
+    <span class="stat-icon {{tone}}">{{icon_symbol}}</span>
+    <div class="stat-content">
+      <div class="stat-label">{{label}}</div>
+      <div class="stat-value">{{value}}</div>
+      <div class="stat-trend {{color}}" title="{{title}}">
+        <strong>
+          <span aria-hidden="true">{{label_9}}</span>
+          {{changeLabel}}
+        </strong>
+        <small>{{context}}</small>
+      </div>
+    </div>
+    <svg
+      class="stat-sparkline"
+      data-chart="sparkline"
+      data-tone="{{tone_12}}"
+      data-values="{{data_values}}"
+      viewBox="0 0 90 52"
+      role="img"
+      aria-label="Xu hướng qua 7 mốc dữ liệu"
+    ></svg>
+  </section>
+</template>

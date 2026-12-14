@@ -1,0 +1,33 @@
+/* Danh sách khách hàng toàn chiều rộng, không còn cột hồ sơ bên cạnh. */
+.page-customers .main-content { max-width: 1600px; padding-top: 8px; }
+.page-customers .page-heading { align-items: center; margin-bottom: 16px; }
+.page-customers .page-heading .customers-description { margin-top: 5px; color: #566c82; font-size: 13px; line-height: 1.6; }
+.page-customers .stats-grid { gap: 14px; margin-bottom: 18px; }
+.page-customers .stat-card.has-trend { border-radius: 12px; min-height: 126px; padding: 16px; }
+.page-customers .stat-card.has-trend .stat-value { font-size: 28px; }
+.page-customers .stat-sparkline { width: 66px; height: 36px; bottom: 16px; }
+.page-customers .customer-layout { display: block; }
+.page-customers .customer-layout > .panel { width: 100%; border-radius: 16px; overflow: hidden; }
+.page-customers .toolbar { display: flex; align-items: center; gap: 12px; padding: 14px 20px; flex-wrap: wrap; }
+.page-customers .toolbar .search-field { flex: 1; max-width: 520px; min-width: 200px; }
+.page-customers .table-wrap { padding: 0 22px; }
+.page-customers table { width: 100%; }
+.page-customers th { padding-top: 11px; padding-bottom: 11px; background: #f7fafc; }
+.page-customers td { padding-top: 12px; padding-bottom: 12px; }
+.page-customers .customer-name { display: block; }
+.page-customers .pagination { padding: 14px 20px; }
+@media (max-width: 760px) {
+    .page-customers .page-heading { align-items: flex-start; gap: 14px; }
+    .page-customers .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .page-customers .toolbar { padding: 12px 14px; gap: 8px; }
+    .page-customers .toolbar .search-field { min-width: 0; flex-basis: 100%; max-width: none; }
+    .page-customers .table-wrap { padding: 0 12px; }
+    .page-customers .pagination { padding: 12px 14px; gap: 12px; flex-wrap: wrap; }
+}
+
+/* Bộ lọc nhóm cùng hàng và cùng kích thước với ô tìm kiếm. */
+.page-customers .toolbar .search-field,
+.page-customers .toolbar .filter-select,
+.page-customers .toolbar > .btn { height: 40px; }
+.page-customers .toolbar .filter-select { width: 190px; margin: 0; }
+@media (max-width: 760px) { .page-customers .toolbar .filter-select { flex: 1; min-width: 0; width: auto; } }

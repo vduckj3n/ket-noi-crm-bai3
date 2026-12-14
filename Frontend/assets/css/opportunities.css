@@ -1,0 +1,33 @@
+/* Giao dịch dùng cùng bố cục danh sách gọn với Khách hàng. */
+.page-opportunities .main-content { max-width: 1600px; padding-top: 8px; }
+.page-opportunities .page-heading { align-items: center; margin-bottom: 16px; }
+.page-opportunities .page-heading .opportunities-description { margin-top: 5px; font-size: 13px; color: #566c82; line-height: 1.6; }
+.page-opportunities .stats-grid { gap: 14px; margin-bottom: 18px; }
+.page-opportunities .stat-card.has-trend { min-height: 126px; padding: 16px; border-radius: 12px; }
+.page-opportunities .stat-card.has-trend .stat-value { font-size: 28px; }
+/* Cùng kích thước đường xu hướng với thẻ thống kê Khách hàng. */
+.page-opportunities .stats-grid.three .stat-sparkline { width: 66px; height: 36px; right: 11px; bottom: 16px; }
+.page-opportunities .stats-grid.three .stat-trend { max-width: calc(100% - 52px); }
+.page-opportunities .toolbar .search-field,
+.page-opportunities .toolbar .filter-select,
+.page-opportunities .toolbar > .btn { height: 40px; }
+.page-opportunities .toolbar .filter-select { margin: 0; }
+.page-opportunities .opportunity-list-panel { border-radius: 16px; overflow: hidden; }
+.page-opportunities .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 20px; }
+.page-opportunities .toolbar .search-field { flex: 1; min-width: 200px; max-width: 520px; }
+.page-opportunities .toolbar .filter-select { width: 190px; }
+.page-opportunities .table-wrap { padding: 0 22px; }
+.page-opportunities table { width: 100%; }
+.page-opportunities th { background: #f7fafc; padding-top: 11px; padding-bottom: 11px; }
+.page-opportunities td { padding-top: 12px; padding-bottom: 12px; }
+.page-opportunities .pagination { padding: 14px 20px; }
+@media (max-width: 760px) {
+    .page-opportunities .page-heading { align-items: flex-start; gap: 14px; }
+    .page-opportunities .stats-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .page-opportunities .stats-grid.three .stat-card:last-child { grid-column: 1 / -1; }
+    .page-opportunities .toolbar { padding: 12px 14px; gap: 8px; }
+    .page-opportunities .toolbar .search-field { flex-basis: 100%; max-width: none; min-width: 0; }
+    .page-opportunities .toolbar .filter-select { flex: 1; min-width: 0; }
+    .page-opportunities .table-wrap { padding: 0 12px; }
+    .page-opportunities .pagination { padding: 12px 14px; flex-wrap: wrap; gap: 12px; }
+}

@@ -1,0 +1,243 @@
+<!-- Trang Giao dịch. -->
+<template id="opportunities-page">
+  <div class="page-heading">
+    <div>
+      <h1>Giao dịch</h1>
+      <p class="opportunities-description">
+        Theo dõi giao dịch và tiến độ bán hàng của bạn.
+      </p>
+    </div>
+
+    <!-- Nút Thêm giao dịch. -->
+    <button type="button" class="btn primary" data-add-opportunity="Mới tiếp nhận">
+      {{icon_plus}} Thêm giao dịch
+    </button>
+  </div>
+  <div class="stats-grid three">
+    <template data-slot="statCards"></template>
+  </div>
+  <section class="panel opportunity-list-panel">
+    <form class="toolbar" action="opportunities.php" method="get">
+      <div class="search-field">
+        {{icon_search}}
+        <!-- Ô tìm kiếm giao dịch. -->
+        <input
+          name="q"
+          value="{{q}}"
+          placeholder="Tìm giao dịch, khách hàng..."
+          aria-label="Tìm giao dịch"
+        />
+      </div>
+
+      <!-- Ô chọn giai đoạn giao dịch. -->
+      <select
+        name="stage"
+        class="filter-select"
+        aria-label="Giai đoạn giao dịch"
+      >
+        <option value="">Tất cả giai đoạn</option>
+        {{stageOptions}}
+      </select>
+
+      <!-- Nút Tìm kiếm. -->
+      <button type="submit" class="btn">{{icon_search}} Tìm kiếm</button>
+    </form>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Giao dịch / Khách hàng</th>
+            <th>Giá trị</th>
+            <th>Giai đoạn</th>
+            <th>Ngày chốt dự kiến</th>
+            <th>Phụ trách</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <template data-slot="dealRows"></template>
+        </tbody>
+      </table>
+      <template data-slot="emptyList"></template>
+    </div>
+    <div class="pagination">
+      <span>Hiển thị {{first}} – {{last}} trong {{total}} giao dịch</span>
+      <div class="page-buttons">{{pageLinks}}</div>
+    </div>
+  </section>
+  <template data-slot="opportunityForm"></template>
+</template>
+<template id="opportunity-page-link">
+  <!-- Nút phân trang giao dịch. -->
+  <a class="{{active}}" href="{{href}}" aria-label="{{label}}" {{aria_current}}
+    >{{text}}</a
+  ></template
+>
+<template id="opportunities-empty-list"
+  ><div class="empty-state">
+    Chưa có giao dịch phù hợp. Thử đổi từ khóa hoặc giai đoạn.
+  </div></template
+>
+<template id="opportunity-table-row">
+  <tr>
+    <td>
+      <strong>{{deal_title}}</strong>
+      <small>{{deal_customer_name}} · {{deal_company}}</small>
+    </td>
+    <td class="nowrap">{{money}}</td>
+    <td>
+      <span class="badge {{class}}">{{deal_stage}}</span>
+    </td>
+    <td>{{label}}</td>
+    <td>{{deal_staff_name}}</td>
+    <td>
+      <div class="action-cell">
+        <!-- Nút Sửa giao dịch. -->
+        <button type="button"
+          class="icon-btn"
+          title="Sửa giao dịch"
+          data-edit-opportunity="{{data_edit_opportunity}}"
+        >
+          {{icon_edit}}
+        </button>
+        <template data-slot="conditional"></template>
+      </div>
+    </td>
+  </tr>
+</template>
+
+<template id="opportunity-delete-form">
+  <form
+    method="post"
+    action="actions/save.php"
+    data-confirm="Xóa vĩnh viễn giao dịch này? Báo cáo liên quan sẽ thay đổi."
+  >
+    {{csrf_field}}
+
+    <input type="hidden" name="action" value="opportunity_delete" />
+
+    <input type="hidden" name="id" value="{{deal_id}}" />
+
+    <!-- Nút Xóa giao dịch. -->
+    <button type="submit" class="icon-btn danger" title="Xóa giao dịch">
+      {{icon_trash}}
+    </button>
+  </form>
+</template>
+
+<template id="opportunity-form">
+  <div
+    class="modal"
+    id="opportunity-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="opportunity-modal-title"
+    hidden
+  >
+    <section class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="opportunity-modal-title">Thêm giao dịch</h2>
+          <p>Theo dõi giá trị và từng bước tiến đến hợp tác.</p>
+        </div>
+
+        <!-- Nút Đóng. -->
+        <button type="button" class="icon-btn" data-close-modal aria-label="Đóng">
+          {{icon_close}}
+        </button>
+      </div>
+      <form id="opportunity-form" method="post" action="actions/save.php">
+        {{csrf_field}}
+
+        <input type="hidden" name="action" value="opportunity_save" />
+
+        <input type="hidden" name="id" />
+        <div class="modal-body form-grid">
+          <label class="span-2">
+            Tên giao dịch
+            <span class="required">*</span>
+
+            <!-- Ô nhập tên giao dịch. -->
+            <input
+              name="title"
+              maxlength="190"
+              required
+              placeholder="Ví dụ: Website giới thiệu doanh nghiệp"
+            />
+          </label>
+          <label class="span-2">
+            Khách hàng
+            <span class="required">*</span>
+
+            <!-- Ô chọn khách hàng. -->
+            <select name="customer_id" required>
+              {{customer_options}}
+            </select>
+          </label>
+          <label>
+            Giá trị dự kiến (VND)
+            <span class="required">*</span>
+
+            <!-- Ô nhập giá trị dự kiến. -->
+            <input
+              name="value"
+              type="number"
+              min="0"
+              max="9999999999999"
+              step="1000"
+              value="0"
+              required
+            />
+          </label>
+          <label>
+            Ngày chốt dự kiến
+
+            <!-- Ô chọn ngày chốt dự kiến. -->
+            <input type="date" name="expected_close" />
+          </label>
+          <label>
+            Giai đoạn
+
+            <!-- Ô chọn giai đoạn giao dịch. -->
+            <select name="stage">
+              {{options}}
+            </select>
+          </label>
+          <label>
+            Mức ưu tiên
+
+            <!-- Ô chọn mức ưu tiên. -->
+            <select name="priority">
+              {{options_4}}
+            </select>
+          </label>
+          <label class="span-2">
+            Nhân viên phụ trách
+
+            <!-- Ô chọn nhân viên phụ trách. -->
+            <select name="assigned_to" required>
+              {{staff_options}}
+            </select>
+          </label>
+          <label class="span-2">
+            Mô tả
+
+            <!-- Ô nhập mô tả giao dịch. -->
+            <textarea
+              name="description"
+              maxlength="4000"
+              placeholder="Nhu cầu, giải pháp đề xuất, bước tiếp theo..."
+            ></textarea>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <!-- Nút Hủy. -->
+          <button type="button" class="btn" data-close-modal>Hủy</button>
+
+          <!-- Nút Lưu giao dịch. -->
+          <button type="submit" class="btn primary">Lưu giao dịch</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</template>

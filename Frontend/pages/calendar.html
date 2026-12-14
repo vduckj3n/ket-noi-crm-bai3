@@ -1,0 +1,221 @@
+<!-- Trang Lịch chăm sóc. -->
+<template id="calendar-page">
+  <div class="page-heading">
+    <div>
+      <h1>Lịch chăm sóc</h1>
+      <p class="simple-subtitle">
+        Công việc trong ngày, gọn gàng và dễ theo dõi.
+      </p>
+    </div>
+
+    <!-- Nút Tạo lịch chăm sóc. -->
+    <button type="button" class="btn primary" id="add-appointment">
+      {{icon_plus}} Tạo lịch chăm sóc
+    </button>
+  </div>
+
+  <div class="simple-summary" aria-label="Tóm tắt ngày đang xem">
+    <div class="simple-summary-item">
+      <span class="simple-summary-icon">{{icon_calendar}}</span>
+      <div><span>Tổng công việc</span><strong>{{total}}</strong></div>
+    </div>
+    <div class="simple-summary-item">
+      <span class="simple-summary-icon pending">{{icon_clock}}</span>
+      <div><span>Chưa hoàn thành</span><strong>{{pending}}</strong></div>
+    </div>
+    <div class="simple-summary-item">
+      <span class="simple-summary-icon done">{{icon_check}}</span>
+      <div><span>Đã hoàn thành</span><strong>{{completed}}</strong></div>
+    </div>
+  </div>
+
+  <section class="panel simple-schedule">
+    <div class="simple-schedule-toolbar">
+      <div class="simple-date-title">
+        <span class="simple-date-icon">{{icon_calendar}}</span>
+        <div>
+          <h2>{{dayHeading}}</h2>
+          <p>{{dayDescription}}</p>
+        </div>
+      </div>
+      <div class="simple-date-actions">
+        <!-- Liên kết Hôm nay. -->
+        <a class="btn simple-today" href="calendar.php" {{todayCurrent}}
+          >Hôm nay</a
+        >
+        <div class="simple-date-picker">
+          <!-- Liên kết Ngày trước. -->
+          <a class="icon-btn" href="{{previousURL}}" aria-label="Ngày trước"
+            >‹</a
+          >
+
+          <form action="calendar.php" method="get" id="simple-date-form">
+            <!-- Ô chọn ngày chăm sóc. --><input
+              type="date"
+              name="date"
+              value="{{calendarDate}}"
+              aria-label="Ngày chăm sóc"
+            />
+          </form>
+
+          <!-- Liên kết Ngày sau. -->
+          <a class="icon-btn" href="{{nextURL}}" aria-label="Ngày sau">›</a>
+        </div>
+      </div>
+    </div>
+    <div class="simple-list-head" aria-hidden="true">
+      <span>THỜI GIAN</span><span>CÔNG VIỆC / KHÁCH HÀNG</span
+      ><span>PHỤ TRÁCH</span><span>TRẠNG THÁI</span><span></span>
+    </div>
+    <div class="simple-schedule-list">
+      <template data-slot="appointments"></template
+      ><template data-slot="emptyState"></template>
+    </div>
+  </section>
+  <template data-slot="appointmentForm"></template>
+</template>
+
+<template id="calendar-appointment-row">
+  <div class="simple-appointment {{rowClass}}">
+    <span class="simple-time"
+      ><strong>{{startTime}}</strong><small>{{endTime}}</small></span
+    >
+    <span class="simple-task"
+      ><span class="simple-task-title">{{title}}</span
+      ><span class="simple-customer"
+        ><span>{{customerName}}</span><span class="simple-dot">·</span
+        ><span>{{company}}</span></span
+      ><span class="simple-task-type"
+        >{{type}}<span class="simple-overnight">{{overnight}}</span></span
+      ></span
+    >
+    <span class="simple-owner">{{avatar}}<span>{{staffName}}</span></span>
+    <span class="simple-status {{statusClass}}"><i></i>{{status}}</span>
+    <!-- Nút Sửa lịch chăm sóc. -->
+    <button
+      type="button"
+      class="icon-btn simple-edit"
+      title="Sửa lịch chăm sóc"
+      aria-label="Sửa lịch {{title}}"
+      data-edit-appointment="{{appointmentData}}"
+    >
+      {{icon_edit}}
+    </button>
+  </div>
+</template>
+
+<template id="calendar-empty-state">
+  <div class="simple-empty">
+    <span>{{icon_calendar}}</span>
+    <h3>Ngày này chưa có công việc</h3>
+    <p>Chọn ngày khác hoặc tạo lịch chăm sóc mới.</p>
+  </div>
+</template>
+
+<template id="appointment-form">
+  <div
+    class="modal"
+    id="appointment-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="appointment-modal-title"
+    hidden
+  >
+    <section class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="appointment-modal-title">Tạo lịch chăm sóc</h2>
+          <p>Thông tin công việc và thời gian chăm sóc khách hàng.</p>
+        </div>
+        <!-- Nút Đóng. --><button
+          type="button"
+          class="icon-btn"
+          data-close-modal
+          aria-label="Đóng"
+        >
+          {{icon_close}}
+        </button>
+      </div>
+
+      <form id="appointment-form" method="post" action="actions/save.php">
+        {{csrf_field}}
+
+        <input type="hidden" name="action" value="appointment_save" />
+
+        <input type="hidden" name="id" />
+
+        <input type="hidden" name="return_date" value="{{returnDate}}" />
+        <div class="modal-body form-grid">
+          <label class="span-2"
+            >Tên công việc <span class="required">*</span
+            ><!-- Ô nhập tên công việc. --><input
+              name="title"
+              maxlength="190"
+              required
+              placeholder="Ví dụ: Gọi tư vấn cho khách hàng"
+          /></label>
+          <label class="span-2"
+            >Khách hàng <span class="required">*</span
+            ><!-- Ô chọn khách hàng. --><select name="customer_id" required>
+              {{customer_options}}
+            </select></label
+          >
+          <label
+            >Bắt đầu <span class="required">*</span
+            ><!-- Ô chọn ngày giờ bắt đầu. --><input
+              type="datetime-local"
+              name="starts_at"
+              value="{{value}}"
+              required
+          /></label>
+          <label
+            >Kết thúc <span class="required">*</span
+            ><!-- Ô chọn ngày giờ kết thúc. --><input
+              type="datetime-local"
+              name="ends_at"
+              value="{{value_4}}"
+              required
+          /></label>
+          <label
+            >Loại công việc<!-- Ô chọn loại công việc. --><select name="type">
+              {{options}}
+            </select></label
+          >
+          <label
+            >Nhắc trước<!-- Ô chọn thời gian nhắc. --><select name="reminder">
+              {{options_6}}
+            </select></label
+          >
+          <label
+            >Nhân viên phụ trách<!-- Ô chọn nhân viên phụ trách. --><select
+              name="assigned_to"
+              required
+            >
+              {{staff_options}}
+            </select></label
+          >
+          <label
+            >Trạng thái<!-- Ô chọn trạng thái công việc. --><select
+              name="status"
+            >
+              {{options_8}}
+            </select></label
+          >
+          <label class="span-2"
+            >Ghi chú<!-- Ô nhập ghi chú. --><textarea
+              name="notes"
+              maxlength="4000"
+              placeholder="Nội dung cần trao đổi, kết quả chăm sóc..."
+            ></textarea>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <!-- Nút Hủy. -->
+          <button type="button" class="btn" data-close-modal>Hủy</button>
+          <!-- Nút Lưu lịch chăm sóc. -->
+          <button type="submit" class="btn primary">Lưu lịch chăm sóc</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</template>

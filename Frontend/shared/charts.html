@@ -1,0 +1,36 @@
+<!-- Các biểu đồ. -->
+<template id="revenue-chart-view">
+  <svg
+    class="chart-svg"
+    data-chart="revenue"
+    data-labels="{{data_labels}}"
+    data-values="{{data_values}}"
+    viewBox="0 0 650 280"
+    preserveAspectRatio="none"
+    role="img"
+    aria-label="Giá trị giao dịch chốt thành công theo tuần trong tháng (triệu đồng)"
+  ></svg>
+</template>
+
+<template id="overview-source-chart-view">
+  <div
+    class="overview-source-chart"
+    data-chart="sources"
+    data-values="{{data_values}}"
+    data-labels="{{data_labels}}"
+  ></div>
+</template>
+
+<template id="overview-growth-chart-view">
+  <svg
+    class="overview-growth-chart"
+    data-chart="growth"
+    data-labels="{{data_labels}}"
+    data-values="{{data_values}}"
+    data-ranges="{{data_ranges}}"
+    viewBox="0 0 670 270"
+    preserveAspectRatio="none"
+    role="img"
+    aria-label="Biểu đồ tăng trưởng khách hàng theo kỳ được chọn"
+  ></svg>
+</template>

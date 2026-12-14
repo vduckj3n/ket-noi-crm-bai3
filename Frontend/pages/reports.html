@@ -1,0 +1,116 @@
+<!-- Trang Báo cáo. -->
+<template id="reports-page">
+  <div class="page-heading">
+    <div>
+      <h1>Báo cáo</h1>
+    </div>
+
+    <div class="report-period" aria-label="Kỳ báo cáo: {{monthLabel}}">
+      {{icon_calendar}}<span>{{monthLabel}}</span>
+    </div>
+  </div>
+  <div class="stats-grid"><template data-slot="statCards"></template></div>
+  <template data-slot="salesCharts"></template>
+  <template data-slot="staffReport"></template>
+</template>
+
+<template id="report-staff-performance">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Hiệu suất nhân viên</h2>
+      <span class="small muted">{{date}} – {{date_1}}</span>
+    </div>
+    <div class="table-wrap" style="padding-bottom: 15px">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nhân viên</th>
+            <th>Giao dịch tạo mới</th>
+            <th>Giá trị chốt thành công</th>
+            <th>Hoàn thành công việc</th>
+          </tr>
+        </thead>
+        <tbody>
+          <template data-slot="rows"></template>
+        </tbody>
+      </table>
+    </div>
+    <div class="list-pager table-client-pager" data-list-pager hidden>
+      <span data-page-label></span>
+
+      <!-- Nút Trang trước. -->
+      <button
+        type="button"
+        class="icon-btn"
+        data-page-prev
+        aria-label="Trang trước"
+      >
+        ‹
+      </button>
+
+      <!-- Nút Trang sau. -->
+      <button
+        type="button"
+        class="icon-btn"
+        data-page-next
+        aria-label="Trang sau"
+      >
+        ›
+      </button>
+    </div>
+  </section>
+</template>
+
+<template id="report-staff-row">
+  <tr>
+    <td class="muted">{{label}}</td>
+    <td>
+      <div class="staff-cell">{{avatar}} <strong>{{person_name}}</strong></div>
+    </td>
+    <td>{{person_deals}}</td>
+    <td class="green-text nowrap">{{money}}</td>
+    <td>
+      <span class="progress">
+        <i style="width:{{percent}}%"></i>
+      </span>
+      {{percent_6}}%
+      <small>{{person_completed}} / {{person_tasks}} công việc</small>
+    </td>
+  </tr>
+</template>
+
+<template id="report-charts">
+  <div class="report-grid">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Giá trị chốt theo tuần</h2>
+        <span class="chart-meta">
+          <i></i>
+          Thành công · VND
+        </span>
+      </div>
+      <div class="panel-body">
+        <template data-slot="revenue_chart"></template>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Phân bố giai đoạn bán hàng</h2>
+      </div>
+      <div class="funnel"><template data-slot="stage"></template></div>
+    </section>
+  </div>
+</template>
+
+<template id="report-stage-row">
+  <div class="funnel-step">
+    <div class="funnel-graphic">
+      <div class="funnel-bar" style="width:{{style}}%;background:{{style_1}}">
+        {{count}}
+      </div>
+    </div>
+    <span class="grow">{{stage}}</span>
+    <span>{{label}}%</span>
+  </div>
+</template>

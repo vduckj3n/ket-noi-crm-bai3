@@ -1,0 +1,4 @@
+Options -Indexes
+RewriteEngine On
+# Chỉ router công khai; controller, cấu hình và công cụ CLI đều được bảo vệ.
+RewriteRule !^index\.php$ - [F,L]
