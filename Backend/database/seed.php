@@ -10,7 +10,7 @@ function seed_database(PDO $db): void
         execute($db, "INSERT INTO users(name,email,password,role) VALUES(?,?,?,?)", [
             $name,
             ["admin@ketnoi.vn", "hoang@ketnoi.vn", "thao@ketnoi.vn", "duy@ketnoi.vn", "kien@ketnoi.vn"][$i],
-            password_hash("Admin@123", PASSWORD_DEFAULT),
+            password_hash($i === 4 ? "12345678" : "Admin@123", PASSWORD_DEFAULT),
             $i === 4 ? "admin" : "staff"
         ]);
         if ($i !== 4) {

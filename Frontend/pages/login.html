@@ -13,14 +13,14 @@
     <form method="post" class="form-stack">
       {{csrf_field}}
       <label>
-        Email
+        Tên đăng nhập hoặc email
 
-        <!-- Ô nhập email. -->
+        <!-- Ô nhập tên đăng nhập hoặc email. -->
         <input
-          type="email"
-          name="email"
+          type="text"
+          name="username"
           value="{{value}}"
-          placeholder="ban@congty.vn"
+          placeholder="Nhập tên đăng nhập hoặc email"
           required
           autocomplete="username"
         />

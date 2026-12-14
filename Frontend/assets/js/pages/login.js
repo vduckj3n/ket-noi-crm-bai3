@@ -19,7 +19,7 @@ render.login = function (pageData) {
     }
     templateData.flashMessage = loginNoticeHtml;
     templateData.csrf_field = csrfField();
-    templateData.value = escapeHtml(formValues.email ?? "");
+    templateData.value = escapeHtml(formValues.username ?? "");
     templateData.icon_arrow = svgIcon("arrow");
     return template("login-page", templateData);
 };

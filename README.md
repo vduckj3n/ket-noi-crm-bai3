@@ -6,7 +6,7 @@ Frontend dùng HTML, CSS, JavaScript và Bootstrap. Toàn bộ PHP nằm trong B
 
 1. Clone hoặc giải nén dự án vào thư mục `htdocs/bai3` của XAMPP rồi bật Apache và MySQL.
 2. Mở `http://localhost/bai3/setup.php` và bấm **Khởi tạo ứng dụng**. Setup tạo cơ sở dữ liệu và nạp dữ liệu mẫu, gồm 186 lịch chăm sóc và số liệu báo cáo tháng 12/2026.
-3. Đăng nhập tài khoản mẫu `kien@ketnoi.vn` với mật khẩu `Admin@123`. Để xem lịch mẫu, chọn một ngày trong tháng 12/2026 hoặc mở `calendar.php?date=2026-12-14`.
+3. Đăng nhập tài khoản quản trị mẫu `duckien` với mật khẩu `12345678`. Để xem lịch mẫu, chọn một ngày trong tháng 12/2026 hoặc mở `calendar.php?date=2026-12-14`.
 
 Apache cần mod_rewrite và cho phép `.htaccess`. PHP 8.1 trở lên cần pdo_mysql và mbstring. Cấu hình mặc định dùng MySQL tại `127.0.0.1:3306`, tài khoản `root`, mật khẩu trống và CSDL `ketnoi_crm_bai3`. Có thể đặt `CRM_DB_HOST`, `CRM_DB_PORT`, `CRM_DB_NAME`, `CRM_DB_USER` và `CRM_DB_PASS` hoặc sửa `Backend/config.php` tại máy cài.
 
